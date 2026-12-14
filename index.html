@@ -389,7 +389,7 @@ hero.innerHTML='<svg viewBox="0 0 100 180" aria-hidden="true">
 for(i=0;i<24;i++){var w=45+Math.random()*90,z=Math.random()<.5?.35:1,h=(70+Math.random()*190)*(z<1?.7:1),e=document.createElement('div');e.className='bd';e.style.width=w+'px';e.style.height=h+'px';e.style.top=(gy-h)+'px';e.style.opacity=z<1?.55:1;document.getElementById('city').appendChild(e);bd.push({e:e,x:Math.random()*W,w:w,z:z})}
 for(i=0;i<9;i++){var d=document.createElement('div');d.className='dash';document.getElementById('dashes').appendChild(d);da.push({e:d,x:i*(W/8)})}
 for(i=0;i<14;i++){var s=document.createElement('div');s.className='st';document.getElementById('streaks').appendChild(s);st.push({e:s,x:Math.random()*W,y:Math.random()*H})}
-var ro=0,road=document.getElementById('road'),hs=document.getElementById('hshadow'),state='idle',speed=240,carX=-cw*.30,t=0,te=0,x0=0,last=performance.now(),px=W*.8,done=false,cw=Math.min(W*.66,360),parkX=W*.08;
+var cw=Math.min(W*.66,360),parkX=W*.08,ro=0,road=document.getElementById('road'),hs=document.getElementById('hshadow'),state='idle',speed=240,carX=-cw*.30,t=0,te=0,x0=0,last=performance.now(),px=W*.8,done=false;
 function finish0(){root.classList.remove('locked');document.body.classList.add('arrive');toast('Bienvenue au Truth ! +100 respect');setTimeout(function(){intro.remove();document.body.classList.remove('arrive')},650)}
 function end(){if(done)return;done=true;intro.style.transition='opacity .6s';intro.style.opacity=0;finish0()}
 document.getElementById('skip').addEventListener('click',function(){if(done)return;done=true;root.classList.remove('locked');intro.remove()});
@@ -400,7 +400,7 @@ function loop(now){
  if(state==='idle'){speed=240;carX=Math.min(parkX,carX+145*dt);if(carX>=parkX){carX=parkX;state='parked';speed=0}}
  else if(state==='run'){speed=130+300*Math.min(1,t/2.6)}
  else if(state==='enter'||state==='flash'){speed=90}
- car.style.transform='perspective(800px) translate('+carX+'px,'+(gy-cw*.36+Math.sin(now/90)*(state==='idle'?1.2:.25)+'px) rotateY(-12deg)';
+ var carY=gy-cw*.36+(state==='idle'?Math.sin(now/90)*1.2:0);car.style.transform='perspective(800px) translate('+carX+'px,'+carY+'px) rotateY(-12deg)';
  if(state==='run'){
   t+=dt;var p=Math.min(1,t/2.6),x=x0+(px-x0)*Math.pow(p,1.35),y=gy-160-38*Math.sin(Math.PI*Math.min(1,t/.48))*(t<.48?1:0),sc=1-.28*p;
   hero.style.transform='translate('+(x-46)+'px,'+y+'px) scale('+sc+')';
