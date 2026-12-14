@@ -177,10 +177,47 @@ h2{color:#f0c76a;text-shadow:2px 3px 0 #130914,4px 5px 0 rgba(209,26,58,.72),0 1
  .skip{min-height:44px;padding:8px 13px}
  .ititle{font-size:clamp(20px,6vw,27px)}
 }
+
+#portal{transform:translate(-50%,-100%) scale(.72)}
+#tommy{left:90%;top:74%;width:64px;z-index:2;transform:translate(-50%,-100%);filter:drop-shadow(0 6px 8px rgba(0,0,0,.65))}
+@media(max-width:600px){#tommy{width:clamp(48px,15vw,60px);left:90%}}
 </style>
 </head>
 <body>
-<div id="intro" role="dialog" aria-label="Introduction"><div class="moon"></div><div id="city"></div><div id="street"><div id="road"></div></div><div id="dashes"></div><div id="streaks"></div><div id="portal"><b>TRUTH</b></div><div id="ibus"><svg viewBox="0 0 360 150" aria-hidden="true">
+<div id="intro" role="dialog" aria-label="Introduction"><div class="moon"></div><div id="city"></div><div id="street"><div id="road"></div></div><div id="dashes"></div><div id="streaks"></div><div id="portal"><b>TRUTH</b></div><div id="tommy" role="img" aria-label="Tommy attend devant le Truth"><svg viewBox="0 0 64 120" aria-hidden="true">
+<defs>
+ <linearGradient id="tSkin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0c8a7"/><stop offset=".5" stop-color="#d89f7c"/><stop offset="1" stop-color="#9d6652"/></linearGradient>
+ <linearGradient id="tJacket" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#34373b"/><stop offset=".38" stop-color="#111317"/><stop offset=".75" stop-color="#24272a"/><stop offset="1" stop-color="#08090c"/></linearGradient>
+ <linearGradient id="tPant" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#292a2b"/><stop offset="1" stop-color="#090a0d"/></linearGradient>
+ <linearGradient id="tHair" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f0d39a"/><stop offset=".55" stop-color="#b8874e"/><stop offset="1" stop-color="#60472e"/></linearGradient>
+</defs>
+<!-- relaxed stance, dark jeans and boots -->
+<path d="M22 76h10l-2 23-5 12-9 1-2-5 6-14z" fill="url(#tPant)" stroke="#08090c" stroke-width="1.5"/>
+<path d="M34 76h10l3 23 7 11-2 4-10-1-8-12-3-15z" fill="url(#tPant)" stroke="#08090c" stroke-width="1.5"/>
+<path d="M15 108l10 1 1 5 7 3v2H11l1-5zM42 108l8-1 5 6 6 3v2H39l-1-4z" fill="#101114" stroke="#65666a" stroke-width="1.2"/>
+<!-- neck -->
+<path d="M27 34h11l1 11-6 6-7-7z" fill="url(#tSkin)"/>
+<!-- face, stubble and ears -->
+<path d="M22 15q1-12 11-13 12 1 13 13l-2 14q-2 10-11 12-9-2-11-12z" fill="url(#tSkin)" stroke="#805842" stroke-width="1"/>
+<path d="M22 20q-4-1-3 4l4 4M46 20q4-1 3 4l-4 4" fill="#d49a77"/>
+<path d="M24 28q8 4 20 0l-2 7q-8 7-15 0z" fill="#815844" opacity=".62"/>
+<path d="M26 19l7-1 3 2M37 20l6-2 3 2" fill="none" stroke="#58402f" stroke-width="1.6"/>
+<ellipse cx="30" cy="22" rx="2" ry="1.1" fill="#f3e7d8"/><ellipse cx="41" cy="22" rx="2" ry="1.1" fill="#f3e7d8"/>
+<circle cx="31" cy="22" r=".8" fill="#26211d"/><circle cx="42" cy="22" r=".8" fill="#26211d"/>
+<path d="M36 22l-1 6 3 1M31 34q5 2 9 0" fill="none" stroke="#855d46" stroke-width="1.1"/>
+<!-- short tousled blond hair -->
+<path d="M21 17q-2-11 5-14l-1 5q6-8 11-7l-2 4q8-5 12 3l2 11-5-4-3-5-4 4-3-5-5 5-4-2z" fill="url(#tHair)" stroke="#65482f" stroke-width="1"/>
+<path d="M26 8l5-4M35 7l5-4M42 10l3-2" stroke="#ffe0ad" stroke-width="1.2" opacity=".75"/>
+<!-- plain tee and fitted black leather jacket -->
+<path d="M22 44q6-5 11-5t12 5l7 31-6 8H18l-6-8z" fill="url(#tJacket)" stroke="#090a0d" stroke-width="1.8"/>
+<path d="M28 42l5 6 5-6 5 5-5 14-5 4-5-4-5-14z" fill="#d8d5ce"/>
+<path d="M32 48l2 3 2-3-1 13 3 17h-9l4-17z" fill="#4a4b4c"/>
+<path d="M21 45l8-3 5 8-7 12-8-7zM44 45l-7-3-3 8 6 12 7-7z" fill="#202327" stroke="#777b7e" stroke-width="1"/>
+<path d="M23 47l-7 25 6 4 8-15M44 47l7 25-6 4-8-15" fill="none" stroke="#777b7e" stroke-width="1.3"/>
+<path d="M17 72q-4 2-4 8l3 4 5-2 3-7M50 72q4 2 4 8l-3 4-5-2-3-7" fill="url(#tSkin)" stroke="#885c45" stroke-width="1"/>
+<path d="M25 67l-5 10M43 67l5 10" stroke="#414448" stroke-width="1.2"/>
+<path d="M20 77h25" stroke="#73777a" stroke-width="1" opacity=".55"/>
+</svg></div><div id="ibus"><svg viewBox="0 0 360 150" aria-hidden="true">
 <defs>
  <linearGradient id="carPaint" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#ff4052"/><stop offset=".22" stop-color="#a90e22"/><stop offset=".48" stop-color="#220d18"/><stop offset=".68" stop-color="#d3152d"/><stop offset="1" stop-color="#410812"/></linearGradient>
  <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#172638"/><stop offset=".42" stop-color="#080c14"/><stop offset=".7" stop-color="#314354"/><stop offset="1" stop-color="#080a10"/></linearGradient>
@@ -331,7 +368,7 @@ function loop(now){
   t+=dt;var p=Math.min(1,t/2.6),x=x0+(px-x0)*Math.pow(p,1.35),y=gy-160-38*Math.sin(Math.PI*Math.min(1,t/.48))*(t<.48?1:0),sc=1-.28*p;
   hero.style.transform='translate('+(x-46)+'px,'+y+'px) scale('+sc+')';
   hs.style.opacity=.72;hs.style.transform='translate('+(x-24)+'px,'+(gy+2)+'px) scale('+(sc*(1-Math.max(0,gy-160-y)/180))+',1)';
-  portal.style.transform='perspective(700px) rotateY(-12deg) translate(-50%,-100%) scale('+(.15+.85*Math.pow(p,1.15))+')';
+  portal.style.transform='perspective(700px) rotateY(-12deg) translate(-50%,-100%) scale('+( .72+.28*Math.pow(p,1.15))+')';
   if(p>=1){state='enter';te=0}
  }else if(state==='enter'){
   te+=dt;var q=Math.min(1,te/.65);
