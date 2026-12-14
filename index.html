@@ -92,7 +92,7 @@ h2{text-shadow:0 0 14px rgba(199,125,255,.85)}
 .toast{position:fixed;left:50%;bottom:calc(30px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--yel);color:#07060c;font-family:'Anton',sans-serif;font-size:22px;padding:10px 22px;border-radius:6px;z-index:30;box-shadow:0 5px 0 #9a7424;white-space:nowrap}
 .pop{position:fixed;pointer-events:none;font-size:28px;z-index:20;animation:up 1.2s ease-out forwards}
 @keyframes up{to{transform:translate(var(--x),-260px) rotate(360deg);opacity:0}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.bus{transform:none}}
+@media(prefers-reduced-motion:reduce){*:not(#intro):not(#intro *){animation:none!important;transition:none!important}.bus{transform:none}}
 #city{inset:0;perspective:900px;perspective-origin:50% 45%}
 .bd{transform-style:preserve-3d}
 .bd::before,.bd::after{content:'';position:absolute;top:0;width:28px;height:100%;background:#07040d;backface-visibility:hidden}
@@ -309,8 +309,6 @@ function toast(t){var d=document.createElement('div');d.className='toast';d.text
 document.getElementById('replay').addEventListener('click',function(){location.reload()});
 (function(){
 var intro=document.getElementById('intro'),root=document.documentElement;
-function finish(msg){root.classList.remove('locked');intro.remove();document.body.classList.add('arrive');setTimeout(function(){document.body.classList.remove('arrive')},1000);if(msg)toast('Bienvenue au Truth ! +100 respect')}
-if(matchMedia('(prefers-reduced-motion:reduce)').matches){finish(false);return}
 root.classList.add('locked');
 var W=innerWidth,H=innerHeight,gy=H*.74,car=document.getElementById('ibus'),hero=document.getElementById('ihero'),portal=document.getElementById('portal'),flash=document.getElementById('flash'),go=document.getElementById('go'),bd=[],da=[],st=[],i;
 hero.innerHTML='<svg viewBox="0 0 100 180" aria-hidden="true">
