@@ -258,6 +258,8 @@ h2{color:#f0c76a;text-shadow:2px 3px 0 #130914,4px 5px 0 rgba(209,26,58,.72),0 1
 
 /* Passants en arrière-plan pour donner du mouvement au trottoir. */
 #crowd{position:absolute;inset:0;pointer-events:none;z-index:0}
+#ibus{z-index:1}
+.pedestrian::before{content:'';position:absolute;left:8%;right:8%;bottom:-1px;height:7px;border-radius:50%;background:rgba(0,0,0,.7);filter:blur(3px)}
 .pedestrian{position:absolute;bottom:0;transform:translateX(-50%);transform-origin:50% 100%;filter:drop-shadow(0 3px 4px rgba(0,0,0,.62));animation:pedestrianSway 3s ease-in-out infinite;animation-delay:var(--walk-delay)}
 .pedestrian svg{display:block;width:100%;height:100%;overflow:visible}
 .pedestrian.walk .ped-arm.left,.pedestrian.walk .ped-arm.right{transform-box:fill-box;transform-origin:50% 8%;animation:pedestrianArm .42s ease-in-out infinite alternate;animation-delay:var(--walk-delay)}
