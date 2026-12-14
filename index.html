@@ -68,7 +68,7 @@ html.locked,html.locked body{overflow:hidden}
 #street{left:0;right:0;top:74%;bottom:0;background:linear-gradient(#150a22,#05040a)}
 .dash{left:0;top:0;width:70px;height:6px;background:#e6b94a;border-radius:3px;opacity:.8}
 .st{left:0;top:0;width:90px;height:2px;background:rgba(255,255,255,.8);opacity:0;transform-origin:0 50%}
-#ibus{left:0;top:0;width:min(78vw,420px);filter:drop-shadow(0 8px 12px rgba(0,0,0,.7))}
+#ibus{left:0;top:0;width:min(66vw,360px);filter:drop-shadow(0 8px 12px rgba(0,0,0,.7))}
 #ibus svg,#ihero svg{display:block;overflow:visible;width:100%}
 #ihero{left:0;top:0;width:92px;opacity:0;transform-origin:46px 160px;will-change:transform;filter:drop-shadow(0 7px 8px rgba(0,0,0,.6))}
 #portal{left:80%;top:74%;width:min(34vw,200px);aspect-ratio:.6;border-radius:90px 90px 0 0;border:6px solid #c77dff;background:radial-gradient(ellipse at 50% 75%,#fff3c4,#e6b94a 32%,#7a1fb0 78%);box-shadow:0 0 50px 14px rgba(199,125,255,.75),inset 0 0 40px #000;transform-origin:50% 100%;transform:translate(-50%,-100%) scale(0)}
@@ -166,6 +166,17 @@ h2{color:#f0c76a;text-shadow:2px 3px 0 #130914,4px 5px 0 rgba(209,26,58,.72),0 1
 .slot .ic,.slot h3{transform:translateZ(34px)}.slot p,.slot .r{transform:translateZ(16px)}
 @media(prefers-reduced-motion:reduce){.slot,.mission,.tl li{transition:none}}
 
+
+/* Commandes tactiles et roues visibles pendant l’arrivée. */
+#go,#skip{touch-action:manipulation}
+#go{min-height:54px}
+#ibus .wheel{transform-box:fill-box;transform-origin:center;animation:wheelRoll .42s linear infinite}
+@keyframes wheelRoll{to{transform:rotate(360deg)}}
+@media(max-width:600px){
+ #go{max-width:calc(100vw - 32px);font-size:clamp(16px,5vw,22px);padding:14px 18px;white-space:nowrap}
+ .skip{min-height:44px;padding:8px 13px}
+ .ititle{font-size:clamp(20px,6vw,27px)}
+}
 </style>
 </head>
 <body>
@@ -178,6 +189,7 @@ h2{color:#f0c76a;text-shadow:2px 3px 0 #130914,4px 5px 0 rgba(209,26,58,.72),0 1
  <radialGradient id="wheel"><stop stop-color="#a9b0b7"/><stop offset=".18" stop-color="#252a31"/><stop offset=".48" stop-color="#08090d"/><stop offset=".72" stop-color="#323842"/><stop offset=".78" stop-color="#050609"/><stop offset="1" stop-color="#17191d"/></radialGradient>
  <filter id="carGlow" x="-.3" y="-.5" width="1.6" height="2"><feGaussianBlur stdDeviation="3"/></filter>
 </defs>
+<g transform="translate(360 0) scale(-1 1)">
 <ellipse cx="181" cy="137" rx="163" ry="9" fill="#030408" opacity=".8"/>
 <ellipse cx="82" cy="133" rx="34" ry="5" fill="#ff183a" opacity=".5" filter="url(#carGlow)"/>
 <ellipse cx="293" cy="131" rx="35" ry="6" fill="#eaf4ff" opacity=".45" filter="url(#carGlow)"/>
@@ -217,14 +229,14 @@ h2{color:#f0c76a;text-shadow:2px 3px 0 #130914,4px 5px 0 rgba(209,26,58,.72),0 1
 <path d="M111 119l151 1-6 10-143 1-14-4z" fill="#11131a" stroke="#6b1822" stroke-width="2"/>
 <path d="M136 123l98-1-8 3-86 2z" fill="#ff3d4d" opacity=".8"/>
 <!-- wheels -->
-<g><circle cx="84" cy="118" r="28" fill="#030407"/><circle cx="84" cy="118" r="23" fill="url(#wheel)" stroke="#6e747c" stroke-width="2"/><circle cx="84" cy="118" r="15" fill="#12151a" stroke="#9ea4aa" stroke-width="1.5"/><g stroke="#c7cbd0" stroke-width="2"><path d="M84 96v44M62 118h44M68 102l32 32M100 102l-32 32"/></g><circle cx="84" cy="118" r="6" fill="#323840" stroke="#c3c6c8"/></g>
-<g><circle cx="283" cy="118" r="28" fill="#030407"/><circle cx="283" cy="118" r="23" fill="url(#wheel)" stroke="#777b80" stroke-width="2"/><circle cx="283" cy="118" r="15" fill="#12151a" stroke="#9ea4aa" stroke-width="1.5"/><g stroke="#c7cbd0" stroke-width="2"><path d="M283 96v44M261 118h44M267 102l32 32M299 102l-32 32"/></g><circle cx="283" cy="118" r="6" fill="#323840" stroke="#c3c6c8"/></g>
+<g class="wheel"><circle cx="84" cy="118" r="28" fill="#030407"/><circle cx="84" cy="118" r="23" fill="url(#wheel)" stroke="#6e747c" stroke-width="2"/><circle cx="84" cy="118" r="15" fill="#12151a" stroke="#9ea4aa" stroke-width="1.5"/><g stroke="#c7cbd0" stroke-width="2"><path d="M84 96v44M62 118h44M68 102l32 32M100 102l-32 32"/></g><circle cx="84" cy="118" r="6" fill="#323840" stroke="#c3c6c8"/></g>
+<g class="wheel"><circle cx="283" cy="118" r="28" fill="#030407"/><circle cx="283" cy="118" r="23" fill="url(#wheel)" stroke="#777b80" stroke-width="2"/><circle cx="283" cy="118" r="15" fill="#12151a" stroke="#9ea4aa" stroke-width="1.5"/><g stroke="#c7cbd0" stroke-width="2"><path d="M283 96v44M261 118h44M267 102l32 32M299 102l-32 32"/></g><circle cx="283" cy="118" r="6" fill="#323840" stroke="#c3c6c8"/></g>
 <!-- wheel arches, paint highlights and road reflections -->
 <path d="M51 118a33 33 0 0 1 66 0M250 118a33 33 0 0 1 66 0" fill="none" stroke="#ff6170" stroke-width="3"/>
 <path d="M20 111l21 8M315 88l21 10M127 62l35-5M227 61l27 10" stroke="#ffb5a9" stroke-width="1.5" opacity=".52"/>
 <path d="M101 132h153" stroke="#ff2745" stroke-width="2" opacity=".65"/>
 <path d="M19 128l22 4M310 128l23-3" stroke="#bbc4ce" stroke-width="2" opacity=".6"/>
-</svg></div><div id="hshadow"></div><div id="ihero" class="run"></div><div class="ititle">AMRI entre au Truth !</div><button class="btn" id="go">Descendre de la voiture !</button><button class="skip" id="skip">Passer l’intro</button><div id="flash"></div></div>
+</g></svg></div><div id="hshadow"></div><div id="ihero" class="run"></div><div class="ititle">AMRI entre au Truth !</div><button class="btn" id="go">Descendre de la voiture !</button><button class="skip" id="skip">Passer l’intro</button><div id="flash"></div></div>
 <div class="hud"><span>Boss <b>AMRI</b></span><div class="xp" aria-hidden="true"><i id="xp"></i></div><span id="lvl">Rang 1</span><nav><a href="#loot">Le coffre</a><a href="#cv">Le dossier</a><a href="#missions">Les affaires</a><a href="#top1">Le trône</a></nav></div>
 
 <section class="hero" id="lobby"><div class="cubes" aria-hidden="true"><div class="cube c1"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="cube c2"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="cube c3"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
@@ -377,34 +389,35 @@ hero.innerHTML='<svg viewBox="0 0 100 180" aria-hidden="true">
 for(i=0;i<24;i++){var w=45+Math.random()*90,z=Math.random()<.5?.35:1,h=(70+Math.random()*190)*(z<1?.7:1),e=document.createElement('div');e.className='bd';e.style.width=w+'px';e.style.height=h+'px';e.style.top=(gy-h)+'px';e.style.opacity=z<1?.55:1;document.getElementById('city').appendChild(e);bd.push({e:e,x:Math.random()*W,w:w,z:z})}
 for(i=0;i<9;i++){var d=document.createElement('div');d.className='dash';document.getElementById('dashes').appendChild(d);da.push({e:d,x:i*(W/8)})}
 for(i=0;i<14;i++){var s=document.createElement('div');s.className='st';document.getElementById('streaks').appendChild(s);st.push({e:s,x:Math.random()*W,y:Math.random()*H})}
-var ro=0,road=document.getElementById('road'),hs=document.getElementById('hshadow'),state='idle',speed=110,carX=W*.12,t=0,te=0,x0=0,last=performance.now(),px=W*.8,done=false,cw=Math.min(W*.78,420);
-function end(){done=true;intro.style.transition='opacity .6s';intro.style.opacity=0;finish0()}
+var ro=0,road=document.getElementById('road'),hs=document.getElementById('hshadow'),state='idle',speed=240,carX=-cw*.30,t=0,te=0,x0=0,last=performance.now(),px=W*.8,done=false,cw=Math.min(W*.66,360),parkX=W*.08;
 function finish0(){root.classList.remove('locked');document.body.classList.add('arrive');toast('Bienvenue au Truth ! +100 respect');setTimeout(function(){intro.remove();document.body.classList.remove('arrive')},650)}
-document.getElementById('skip').addEventListener('click',function(){done=true;finish(true)});
-go.addEventListener('click',function(){go.style.display='none';x0=carX+cw*.55;hero.style.opacity=1;state='run'});
+function end(){if(done)return;done=true;intro.style.transition='opacity .6s';intro.style.opacity=0;finish0()}
+document.getElementById('skip').addEventListener('click',function(){if(done)return;done=true;root.classList.remove('locked');intro.remove()});
+go.addEventListener('click',function(){if(done||state==='run'||state==='enter'||state==='flash')return;go.style.display='none';x0=carX+cw*.52;hero.style.opacity=1;hero.classList.add('run');state='run';t=0;speed=130});
 function loop(now){
  if(done)return;
  var dt=Math.min(.033,(now-last)/1000);last=now;
- if(state!=='idle')carX-=speed*dt*.9;
- car.style.transform='perspective(800px) translate('+carX+'px,'+(gy-cw*.36+Math.sin(now/90)*(state==='idle'?1.2:0)+8)+'px) rotateY(-16deg)';
+ if(state==='idle'){speed=240;carX=Math.min(parkX,carX+145*dt);if(carX>=parkX){carX=parkX;state='parked';speed=0}}
+ else if(state==='run'){speed=130+300*Math.min(1,t/2.6)}
+ else if(state==='enter'||state==='flash'){speed=90}
+ car.style.transform='perspective(800px) translate('+carX+'px,'+(gy-cw*.36+Math.sin(now/90)*(state==='idle'?1.2:.25)+'px) rotateY(-12deg)';
  if(state==='run'){
-  t+=dt;var p=Math.min(1,t/2.6);
-  speed=110+1000*p;
-  var x=x0+(px-x0)*Math.pow(p,1.4),y=gy-160-60*Math.sin(Math.PI*Math.min(1,t/.5))*(t<.5?1:0),sc=1-.3*p;
-  hero.style.transform='translate('+(x-46)+'px,'+y+'px) scale('+sc+')';hs.style.opacity=.7;hs.style.transform='translate('+(x-24)+'px,'+(gy+2)+'px) scale('+(sc*(1-(gy-64-y)/260))+',1)';
-  portal.style.transform='perspective(700px) rotateY(-16deg) translate(-50%,-100%) scale('+(.15+.85*Math.pow(p,1.2))+')';
-  if(p>=1){state='enter'}
+  t+=dt;var p=Math.min(1,t/2.6),x=x0+(px-x0)*Math.pow(p,1.35),y=gy-160-38*Math.sin(Math.PI*Math.min(1,t/.48))*(t<.48?1:0),sc=1-.28*p;
+  hero.style.transform='translate('+(x-46)+'px,'+y+'px) scale('+sc+')';
+  hs.style.opacity=.72;hs.style.transform='translate('+(x-24)+'px,'+(gy+2)+'px) scale('+(sc*(1-Math.max(0,gy-160-y)/180))+',1)';
+  portal.style.transform='perspective(700px) rotateY(-12deg) translate(-50%,-100%) scale('+(.15+.85*Math.pow(p,1.15))+')';
+  if(p>=1){state='enter';te=0}
  }else if(state==='enter'){
-  te+=dt;var q=Math.min(1,te/.5);
-  hero.style.transform='translate('+(px-46)+'px,'+(gy-64)+'px) scale('+(.7*(1-q)+.05)+')';
-  hero.style.opacity=1-q;hs.style.opacity=.7*(1-q);
-  portal.style.transform='perspective(700px) rotateY(-16deg) translate(-50%,-100%) scale('+(1+.15*q)+')';
-  if(q>=1){state='flash';flash.classList.add('go');setTimeout(end,780)}
+  te+=dt;var q=Math.min(1,te/.65);
+  hero.style.transform='translate('+(px-46)+'px,'+(gy-160)+'px) scale('+(1-.94*q)+')';
+  hero.style.opacity=1-q;hs.style.opacity=.72*(1-q);
+  portal.style.transform='perspective(700px) rotateY(-12deg) translate(-50%,-100%) scale('+(1+.13*q)+')';
+  if(q>=1){state='flash';flash.classList.add('go');setTimeout(end,720)}
  }
- for(i=0;i<bd.length;i++){var o=bd[i];o.x-=speed*o.z*dt;if(o.x<-o.w-20){o.x=W+Math.random()*120}o.e.style.transform='translateX('+o.x+'px)'}
+ for(i=0;i<bd.length;i++){var o=bd[i];o.x-=speed*o.z*dt;if(o.x<-o.w-20)o.x=W+Math.random()*120;o.e.style.transform='translateX('+o.x+'px)'}
  ro+=speed*dt;road.style.backgroundPosition=(-ro)+'px 45%,0 0';
  for(i=0;i<da.length;i++){var r=da[i];r.x-=speed*dt;if(r.x<-80)r.x=W+20;r.e.style.transform='translate('+r.x+'px,'+(gy+(H-gy)*.55)+'px)'}
- for(i=0;i<st.length;i++){var q2=st[i];q2.x-=speed*2.2*dt;if(q2.x<-120){q2.x=W+20;q2.y=gy-250+Math.random()*(H-gy+200)}q2.e.style.opacity=Math.max(0,Math.min(.7,(speed-250)/700));q2.e.style.transform='translate('+q2.x+'px,'+q2.y+'px) scaleX('+(speed/500)+')'}
+ for(i=0;i<st.length;i++){var q2=st[i];q2.x-=speed*2.2*dt;if(q2.x<-120){q2.x=W+20;q2.y=gy-250+Math.random()*(H-gy+200)}q2.e.style.opacity=Math.max(0,Math.min(.7,(speed-180)/650));q2.e.style.transform='translate('+q2.x+'px,'+q2.y+'px) scaleX('+(speed/500)+')'}
  requestAnimationFrame(loop)
 }
 requestAnimationFrame(loop);
